@@ -100,12 +100,30 @@ export class Artists implements OnInit {
 
     const allSongs = await this.getTopSongsForMultipleArtists(randomArtists);
 
-    this.songs = this.selectRandomItems(allSongs, 5).filter(
-      (song) => song.previewUrl
-    );
+    // Group songs by artist to ensure we get one song per artist
+    const songsByArtist = new Map<number, Song[]>();
+
+    allSongs.forEach((song) => {
+      if (song.previewUrl) {
+        if (!songsByArtist.has(song.artistId)) {
+          songsByArtist.set(song.artistId, []);
+        }
+        songsByArtist.get(song.artistId)!.push(song);
+      }
+    });
+
+    // Select one random song from each artist
+    this.songs = [];
+    randomArtists.forEach((artist) => {
+      const artistSongs = songsByArtist.get(artist.artistId);
+      if (artistSongs && artistSongs.length > 0) {
+        const randomSong = this.selectRandomItems(artistSongs, 1)[0];
+        this.songs.push(randomSong);
+      }
+    });
 
     if (this.songs.length < 5) {
-      console.warn(`Only got ${this.songs.length} songs with preview URLs`);
+      console.warn(`Only got ${this.songs.length} songs with preview URLs from unique artists`);
     }
   }
 
