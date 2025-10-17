@@ -1,0 +1,32 @@
+<div
+  class="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8"
+>
+  <!-- Decade Selection Screen -->
+  <div *ngIf="showDecadeSelection" class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <h1 class="text-6xl font-bold text-white mb-4">Choose Your Decade</h1>
+      <p class="text-blue-200 text-xl">Select a decade to play songs from that era!</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
+      <button
+        *ngFor="let decade of decades"
+        (click)="selectDecade(decade)"
+        class="bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold py-8 px-6 rounded-xl transition-all transform hover:scale-105 border border-white/20"
+      >
+        <span class="text-3xl block mb-2">{{ decade === '1970s' ? '🎸' : decade === '1980s' ? '🎹' : decade === '1990s' ? '💿' : decade === '2000s' ? '📀' : decade === '2010s' ? '🎧' : '🎵' }}</span>
+        <span class="text-2xl">{{ decade }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div *ngIf="!showDecadeSelection">
+    <app-song-game
+      [songs]="songs"
+      [gameMode]="'decade'"
+      [isLoading]="isLoading"
+      (gameComplete)="onGameComplete($event)"
+    ></app-song-game>
+  </div>
+</div>

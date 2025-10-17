@@ -1,16 +1,73 @@
-<h1>Songdle</h1>
-<div>
-  <button id="play-random">Play Random</button>
-</div>
-<div>
-  <button id="play-custom">Play Custom</button>
-</div>
-<div>
-  <button class="play-pitch-shift">Play Pitch Shift</button>
-</div>
-<div>
-  <button id="high-score">High Score</button>
-</div>
-<div>
-  <button id="settings">Settings</button>
+<div
+  class="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8"
+>
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-6xl font-bold text-white mb-4">Songdle</h1>
+      <p class="text-blue-200 text-xl">Guess the song or the artist!</p>
+    </div>
+
+    <!-- Menu Options -->
+    <div class="space-y-4 max-w-md mx-auto">
+      <!-- Play Random -->
+      <div>
+        <button
+          (click)="navigateToRandom()"
+          id="play-random"
+          class="w-full bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-105 border border-white/20"
+        >
+          <span class="text-2xl">🎲</span>
+          <span class="ml-3 text-xl">Play Random</span>
+        </button>
+      </div>
+
+      <!-- Play by Decade -->
+      <div>
+        <button
+          (click)="navigateToDecade()"
+          id="play-custom"
+          class="w-full bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-105 border border-white/20"
+        >
+          <span class="text-2xl">📅</span>
+          <span class="ml-3 text-xl">Play by Decade</span>
+        </button>
+      </div>
+
+      <!-- Play by Artist -->
+      <div>
+        <button
+          (click)="navigateToArtists()"
+          class="play-pitch-shift w-full bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-105 border border-white/20"
+        >
+          <span class="text-2xl">🎤</span>
+          <span class="ml-3 text-xl">Play by Artist</span>
+        </button>
+      </div>
+
+      <!-- High Score -->
+      <div>
+        <button
+          (click)="navigateToHighScore()"
+          id="high-score"
+          class="w-full bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-105 border border-white/20"
+        >
+          <span class="text-2xl">🏆</span>
+          <span class="ml-3 text-xl">High Score</span>
+        </button>
+      </div>
+
+      <!-- Settings -->
+      <div>
+        <button
+          (click)="navigateToSettings()"
+          id="settings"
+          class="w-full bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-105 border border-white/20"
+        >
+          <span class="text-2xl">⚙️</span>
+          <span class="ml-3 text-xl">Settings</span>
+        </button>
+      </div>
+    </div>
+  </div>
 </div>

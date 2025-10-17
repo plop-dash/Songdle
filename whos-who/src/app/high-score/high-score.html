@@ -1,0 +1,139 @@
+<div
+  class="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-8"
+>
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-6xl font-bold text-white mb-4">High Scores</h1>
+      <p class="text-blue-200 text-xl">Your best performances</p>
+    </div>
+
+    <!-- Game Mode Selector -->
+    <div class="flex justify-center gap-4 mb-8 flex-wrap">
+      <button
+        (click)="selectGameMode('all')"
+        [class]="
+          selectedGameMode === 'all'
+            ? 'bg-white/30 border-white text-white font-bold py-3 px-6 rounded-xl transition-all border-2'
+            : 'bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-6 rounded-xl transition-all border border-white/20'
+        "
+      >
+        All Modes
+      </button>
+      <button
+        (click)="selectGameMode('random')"
+        [class]="
+          selectedGameMode === 'random'
+            ? 'bg-white/30 border-white text-white font-bold py-3 px-6 rounded-xl transition-all border-2'
+            : 'bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-6 rounded-xl transition-all border border-white/20'
+        "
+      >
+        🎲 Random
+      </button>
+      <button
+        (click)="selectGameMode('decade')"
+        [class]="
+          selectedGameMode === 'decade'
+            ? 'bg-white/30 border-white text-white font-bold py-3 px-6 rounded-xl transition-all border-2'
+            : 'bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-6 rounded-xl transition-all border border-white/20'
+        "
+      >
+        📅 Decade
+      </button>
+      <button
+        (click)="selectGameMode('artists')"
+        [class]="
+          selectedGameMode === 'artists'
+            ? 'bg-white/30 border-white text-white font-bold py-3 px-6 rounded-xl transition-all border-2'
+            : 'bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-6 rounded-xl transition-all border border-white/20'
+        "
+      >
+        🎤 Artists
+      </button>
+    </div>
+
+    <!-- High Scores List -->
+    <div class="max-w-2xl mx-auto mb-6">
+      <div
+        class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20"
+      >
+        @if (displayedScores.length > 0) {
+        <div class="space-y-3">
+          @for (score of displayedScores; track score.date; let i = $index) {
+          <div
+            class="bg-white/5 hover:bg-white/10 rounded-lg p-4 transition-all border border-white/10"
+          >
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-4">
+                <!-- Rank Badge -->
+                <div
+                  [class]="
+                    i === 0
+                      ? 'text-2xl font-bold bg-yellow-500/30 border-yellow-400 border-2 rounded-full w-12 h-12 flex items-center justify-center'
+                      : i === 1
+                      ? 'text-2xl font-bold bg-gray-400/30 border-gray-300 border-2 rounded-full w-12 h-12 flex items-center justify-center'
+                      : i === 2
+                      ? 'text-2xl font-bold bg-orange-600/30 border-orange-500 border-2 rounded-full w-12 h-12 flex items-center justify-center'
+                      : 'text-xl font-bold bg-white/10 border-white/20 border rounded-full w-12 h-12 flex items-center justify-center'
+                  "
+                >
+                  <span class="text-white">{{ i + 1 }}</span>
+                </div>
+
+                <!-- Score Info -->
+                <div>
+                  <div class="text-white font-bold text-xl">
+                    {{ score.score }} points
+                  </div>
+                  <div class="text-blue-200 text-sm">
+                    {{ formatGameMode(score.gameMode) }} •
+                    {{ formatDate(score.date) }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Trophy for top 3 -->
+              @if (i < 3) {
+              <span class="text-3xl">{{
+                i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"
+              }}</span>
+              }
+            </div>
+          </div>
+          }
+        </div>
+        } @else {
+        <div class="text-center py-12">
+          <span class="text-6xl mb-4 block">🎮</span>
+          <p class="text-white text-xl font-bold mb-2">No scores yet!</p>
+          <p class="text-blue-200">
+            Play some games to start building your high score list.
+          </p>
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="max-w-2xl mx-auto space-y-4">
+      @if (displayedScores.length > 0) {
+      <button
+        (click)="clearScores()"
+        class="w-full bg-red-500/20 hover:bg-red-500/30 text-white font-bold py-3 px-6 rounded-xl transition-all border border-red-400/30"
+      >
+        <span class="text-xl">🗑️</span>
+        <span class="ml-3">Clear All Scores</span>
+      </button>
+      }
+
+      <!-- Back Button -->
+      <button
+        (click)="goBack()"
+        class="w-full bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white font-bold py-4 px-8 rounded-xl transition-all transform hover:scale-105 border border-white/20"
+      >
+        <span class="text-2xl">←</span>
+        <span class="ml-3 text-xl">Back to Home</span>
+      </button>
+    </div>
+  </div>
+</div>
