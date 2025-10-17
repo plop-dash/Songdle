@@ -15,7 +15,7 @@
 
     <!-- Header -->
     <div *ngIf="!isLoading" class="text-center mb-8">
-      <h1 class="text-5xl font-bold text-white mb-4">Songdle</h1>
+      <h1 (click)="goHome()" class="text-5xl font-bold text-white mb-4 cursor-pointer hover:text-blue-300 transition-colors">Songdle</h1>
       <br />
       <div class="flex justify-center items-center gap-8">
         <div class="bg-white/10 backdrop-blur-sm rounded-lg px-6 py-3">
